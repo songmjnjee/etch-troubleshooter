@@ -17,10 +17,12 @@ function renderCareer(root, sub = 'day') {
 }
 
 /* ---------- 하루 ---------- */
+const DAY_ART = { '준비': 'cleanroom', '공유': 'sop', '소통': 'meet', '정비': 'pm', '휴식': 'food', '트러블슈팅': 'alarm', '기록': 'sop' };
 function renderDay(body) {
-  body.append(el('ol', { class: 'timeline' }, C.day.map(s => el('li', {},
+  body.append(el('ol', { class: 'timeline' }, C.day.map((s, i) => el('li', {},
     el('div', { class: 'tl-time' }, s.time),
     el('div', { class: 'card tl-card' },
+      art(i === 5 ? 'season' : DAY_ART[s.tag], 'tl-art'),
       el('span', { class: 'tag' }, s.tag),
       el('h3', {}, s.title), el('p', {}, s.d),
       s.link ? el('a', { class: 'btn small', href: s.link }, '직접 연습해 보기 →') : null)))));
@@ -37,6 +39,7 @@ function renderMonth(body) {
   };
   drawBar();
   body.append(bar, el('div', { class: 'month-grid' }, C.month.map((w, wi) => el('section', { class: 'card' },
+    art(['interlock', 'chamber', 'pm', 'cs'][wi], 'month-art'),
     el('div', { class: 'en' }, w.week), el('h3', { style: 'margin:4px 0 12px' }, w.title),
     el('ul', { class: 'checklist' }, w.items.map((it, ii) => {
       const key = `${wi}-${ii}`;
@@ -49,7 +52,9 @@ function renderMonth(body) {
 
 /* ---------- 안전 ---------- */
 function renderSafety(body) {
+  const RULE_ART = ['sop', 'loto', 'meet', 'goggles', 'interlock', 'alarm'];
   body.append(el('div', { class: 'rule-grid' }, C.safety.rules.map(([t, d], i) => el('div', { class: 'card rule' },
+    art(RULE_ART[i], 'rule-art'),
     el('span', { class: 'num' }, String(i + 1).padStart(2, '0')), el('h3', {}, t), el('p', {}, d)))));
 
   // LOTO 순서 맞히기
@@ -152,7 +157,8 @@ function renderInterview(body) {
     el('div', { class: 'quiz-head' },
       el('span', { class: 'en' }, `Q ${iv.idx % list.length + 1} / ${list.length} · ${iv.fromWrong ? '퀴즈 오답' : (C.interview.cats.find(c => c.id === q.cat) || {}).name}`),
       timerBox),
-    el('h2', { class: 'quiz-q' }, q.q),
+    el('div', { class: 'quiz-qrow' }, el('h2', { class: 'quiz-q' }, q.q),
+      art({ job: 'cs', tech: 'plasma', case: 'alarm', self: 'meet', wrong: 'sop' }[q.cat], 'quiz-art')),
     el('p', { class: 'note' }, '🎯 면접관이 보는 것: ', q.why),
     area,
     el('div', { class: 'row-actions' },

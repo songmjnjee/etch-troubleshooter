@@ -62,7 +62,9 @@ function renderDict(body) {
             class: 'know', 'aria-pressed': String(on), 'aria-label': `${t.t} 외웠어요 표시`,
             onclick: () => { on ? known.delete(t.t) : known.add(t.t); save(); draw(); }
           }, on ? '✓ 외웠어요' : '외웠어요')),
-        el('h3', {}, t.t), el('div', { class: 'en' }, t.en), el('p', {}, t.d)));
+        el('div', { class: 'word-body' }, art(TERM_ART[t.t], 'word-art'),
+          el('div', {}, el('h3', {}, t.t), el('div', { class: 'en' }, t.en))),
+        el('p', {}, t.d)));
     });
   }
   search.oninput = () => { dict.query = search.value; draw(); };
@@ -76,7 +78,8 @@ let quiz = null; // 진행 중인 퀴즈 (탭을 오가도 유지)
 // 문제 은행: 직접 만든 문제 + 용어 사전에서 자동 생성
 function questionBank(cat) {
   const terms = G.terms.filter(t => cat === 'all' || t.cat === cat);
-  const bank = G.quiz.map((q, i) => ({ id: 'q' + i, cat: q.cat, q: q.q, a: q.a, c: q.c, x: q.x })).filter(q => cat === 'all' || q.cat === cat);
+  const CAT_ART = { basic: 'wafer', process: 'expose', etch: 'dry', equip: 'chamber', quality: 'sop' };
+  const bank = G.quiz.map((q, i) => ({ id: 'q' + i, cat: q.cat, q: q.q, a: q.a, c: q.c, x: q.x, art: CAT_ART[q.cat] })).filter(q => cat === 'all' || q.cat === cat);
   const pool = t => { // 오답 보기는 가능하면 같은 분류에서
     const same = G.terms.filter(o => o !== t && o.cat === t.cat), other = G.terms.filter(o => o !== t && o.cat !== t.cat);
     return shuffle(same).concat(shuffle(other)).slice(0, 3);
@@ -84,7 +87,7 @@ function questionBank(cat) {
   terms.forEach(t => {
     const wrong = pool(t);
     bank.push({ id: 'd:' + t.t, cat: t.cat, q: `다음 설명에 해당하는 용어는?\n“${t.d}”`, a: [t.t, ...wrong.map(o => o.t)], c: 0, x: `${t.t} (${t.en})` });
-    bank.push({ id: 't:' + t.t, cat: t.cat, q: `“${t.t}”의 뜻으로 알맞은 것은?`, a: [t.d, ...wrong.map(o => o.d)], c: 0, x: `${t.t} (${t.en})` });
+    bank.push({ id: 't:' + t.t, cat: t.cat, q: `“${t.t}”의 뜻으로 알맞은 것은?`, a: [t.d, ...wrong.map(o => o.d)], c: 0, x: `${t.t} (${t.en})`, art: TERM_ART[t.t] });
   });
   return bank;
 }
@@ -117,7 +120,7 @@ function renderQuiz(body) {
       el('span', { class: 'en' }, `Q ${quiz.i + 1} / ${quiz.qs.length} · ${catName(q.cat)}`),
       el('span', { class: 'quiz-score' }, quiz.combo >= 2 ? `🔥 ${quiz.combo}연속 · ` : '', `${quiz.score}점`)),
     el('div', { class: 'gauge' }, el('div', { class: 'fill', style: `width:${quiz.i / quiz.qs.length * 100}%` })),
-    el('h2', { class: 'quiz-q' }, q.q));
+    el('div', { class: 'quiz-qrow' }, el('h2', { class: 'quiz-q' }, q.q), q.art ? art(q.art, 'quiz-art') : null));
   const opts = el('div', { class: 'quiz-opts', role: 'group', 'aria-label': '보기' });
   q.a.forEach((txt, k) => {
     let cls = 'quiz-opt';

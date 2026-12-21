@@ -43,6 +43,7 @@ css/style.css     디자인
 js/core.js        공통 도우미
 js/pages.js       홈·공정·식각·장비 페이지, 라우터
 js/tools.js       현장 도구
+js/art.js         미니 일러스트 63종 (직접 그린 SVG)
 js/lab.js         공정 체험실 (캔버스 시뮬레이션)
 js/words.js       용어 사전 · 퀴즈
 data/glossary.js  용어 · 퀴즈 문제

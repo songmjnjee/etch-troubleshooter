@@ -396,6 +396,29 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
   .timeline::before { left: 50px; } .timeline li { grid-template-columns: 44px 1fr; gap: 18px; } .tl-time { font-size: 13px; }
 }
 
+/* ---------- 미니 일러스트 ---------- */
+.art svg { display: block; width: 100%; height: auto; }
+.art { flex: none; border-radius: 12px; background: radial-gradient(circle at 50% 40%, rgba(168,85,247,.16), rgba(12,10,26,.9) 75%); box-shadow: inset 0 0 0 1px var(--line); padding: 6px; }
+.word-body { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+.word-art { width: 150px; }
+.word-body h3 { font-size: 22px; }
+.word-body h3 { margin: 0 0 2px; }
+.quiz-qrow { display: flex; align-items: center; gap: 18px; justify-content: space-between; }
+.quiz-art { width: 130px; }
+.tl-card { display: grid; grid-template-columns: 1fr; position: relative; }
+.tl-art { width: 110px; float: right; margin: 0 0 8px 14px; }
+.month-art, .rule-art { width: 100%; max-width: 150px; margin-bottom: 10px; }
+.proc-body { display: grid; grid-template-columns: 260px 1fr; gap: 22px; align-items: start; margin-top: 8px; }
+.proc-fig, .topic-fig { margin: 0; }
+.proc-fig figcaption, .topic-fig figcaption { font-size: 13px; color: var(--dim); margin-top: 8px; text-align: center; word-break: keep-all; }
+.topic-art { max-width: 320px; margin: 0 auto; }
+.part-head { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; }
+.part-art { width: 120px; }
+@media (max-width: 640px) {
+  .proc-body { grid-template-columns: 1fr; } .proc-art { max-width: 280px; margin: 0 auto; }
+  .quiz-art { width: 96px; } .word-art { width: 130px; } .tl-art { width: 84px; } .part-art { width: 90px; }
+}
+
 /* ---------- 반응형 ---------- */
 @media (max-width: 1000px) {
   .hero-grid { grid-template-columns: 1fr; }
