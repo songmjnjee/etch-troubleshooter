@@ -137,8 +137,8 @@ function renderProcess(root) {
         el('div', {}, el('div', { class: 'en' }, `Step ${p.no} · ${p.en}`), el('h2', {}, p.name)),
         levelToggle(draw)),
       el('div', { class: 'proc-body' },
-        el('figure', { class: 'proc-fig' }, art({ wafer: 'wafer', oxidation: 'oxide', photo: 'expose', etch: 'etch', depo: 'implant', metal: 'damascene', eds: 'eds', package: 'package' }[p.id], 'proc-art', p.name + ' 단면 그림'),
-          el('figcaption', {}, { wafer: '단결정 실리콘 웨이퍼', oxidation: '실리콘 위에 산화막(하늘색) 성장', photo: '마스크 틈으로 빛을 쬐어 감광액에 무늬 새기기', etch: '감광액(분홍) 사이로 산화막 깎기', depo: '산화막이 가린 곳을 빼고 이온 주입', metal: '홈에 구리(노랑)를 채워 배선', eds: '칩마다 전기 검사: 초록 양품, 빨강 불량', package: '칩을 포장하고 다리(핀) 연결' }[p.id])),
+        el('figure', { class: 'proc-fig' }, procAnim(p.id, p.name + ' 공정이 진행되는 애니메이션'),
+          el('figcaption', {}, '▶ ', { wafer: '잉곳을 얇게 잘라 웨이퍼를 만들어요', oxidation: '뜨거운 산소 속에서 산화막(하늘색)이 자라요', photo: '감광액을 바르고 마스크 틈으로 빛을 쬐어 무늬를 새겨요', etch: '플라즈마 이온이 감광액(분홍) 사이 산화막을 깎아요', depo: '산화막이 가린 곳을 빼고 이온이 들어가요', metal: '홈에 구리(노랑)를 채우고 평평하게 연마해요', eds: '탐침이 칩마다 전기 검사를 해요', package: '칩을 기판에 올려 선을 잇고 감싸요' }[p.id])),
         el('div', {},
           el('div', { class: 'analogy' }, '💡 한 줄 비유: ' + p.analogy),
           el('p', { class: 'body-text' }, lv === 'easy' ? p.easy : p.deep))),
@@ -307,7 +307,8 @@ function renderEquipment(root) {
         el('li', {}, el('span', { class: 'k' }, '🔬 자세히'), p.detail),
         el('li', {}, el('span', { class: 'k' }, '⚠️ 고장 나면 이런 증상'), p.symptoms.join(' · '))),
       el('h3', { style: 'font-size:13px;letter-spacing:.1em;color:var(--dim);margin:0 0 8px' }, '관련 알람 (현장 도구로 이동)'),
-      el('div', { class: 'alarm-links' }, p.alarms.map(aid => el('a', { href: '#/tools/diag/' + aid }, `${aid} · ${alarmById(aid)?.name || ''}`))));
+      el('div', { class: 'alarm-links' }, p.alarms.map(aid => el('a', { href: '#/tools/diag/' + aid }, `${aid} · ${alarmById(aid)?.name || ''}`))),
+      PART_PHOTO[p.id] ? photoFigure(PHOTOS[PART_PHOTO[p.id]], 'part-photo') : null);
   }
 
   LEARN.parts.forEach(p => list.append(el('button', { 'data-part': p.id, onclick: () => select(p.id) }, `${p.no}. ${p.name}`)));
@@ -316,6 +317,20 @@ function renderEquipment(root) {
     h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(h.dataset.part); } });
   });
   select(partId);
+
+  wrap.append(el('section', { class: 'section', style: 'padding-top:40px' },
+    el('div', { class: 'section-head' }, el('p', { class: 'kicker' }, 'Real photos'), el('h2', {}, '실제 장비는 이렇게 생겼어요'),
+      el('p', {}, '위 그림은 구조를 단순화한 거예요. 실제 연구실·팹의 장비 사진으로 감을 잡아 보세요.')),
+    el('div', { class: 'photo-grid' }, ['rie', 'backend', 'plasma', 'turbo', 'mfc', 'wafer', 'cleanroom'].map(k => photoFigure(PHOTOS[k])))));
+}
+
+// 사진 + 출처(작가 · 라이선스 · 원본 링크)
+function photoFigure(ph, cls = '') {
+  const link = (href, text) => el('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
+  return el('figure', { class: 'photo ' + cls },
+    el('img', { src: ph.src, alt: ph.title + ' 사진', loading: 'lazy', referrerpolicy: 'no-referrer' }),
+    el('figcaption', {}, el('b', {}, ph.title), ph.cap,
+      el('span', { class: 'credit' }, '사진: ', link(ph.page, ph.by), ' · ', ph.licUrl ? link(ph.licUrl, ph.lic) : ph.lic, ' · 위키미디어 공용')));
 }
 
 /* ================= 라우터 ================= */

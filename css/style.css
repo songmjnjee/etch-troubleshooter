@@ -938,6 +938,118 @@ body {
   .toast { left: 16px; right: 16px; bottom: 14px; text-align: center; }
 }
 
+/* ---------- CS엔지니어 브이로그 ---------- */
+.vlog { margin-bottom: 28px; }
+.vlog-screen { position: relative; border-radius: 22px; overflow: hidden; box-shadow: 0 12px 34px rgba(34,65,99,.14); border: 1px solid #e1eaf3; background: #eef2ff; }
+.vlog-stage svg { display: block; width: 100%; height: auto; font-family: 'Noto Sans KR', sans-serif; }
+.vlog-top { position: absolute; top: 12px; left: 14px; right: 14px; display: flex; align-items: center; gap: 10px; pointer-events: none; }
+.vlog-top b { font-size: 14px; color: #1e3a5f; background: rgba(255,255,255,.85); padding: 4px 12px; border-radius: 999px; }
+.vlog-rec { display: inline-flex; align-items: center; gap: 6px; font: 800 12px 'Space Grotesk', sans-serif; color: #e11d48; background: rgba(255,255,255,.85); padding: 4px 10px; border-radius: 999px; }
+.vlog-rec i { width: 8px; height: 8px; border-radius: 50%; background: #f43f5e; animation: valarm 1s steps(2) infinite; }
+.vlog-time { margin-left: auto; font: 700 14px 'JetBrains Mono', monospace; color: #fff; background: rgba(30,58,95,.75); padding: 4px 10px; border-radius: 999px; }
+.vlog-cap { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 40px); margin: 0; text-align: center;
+  background: rgba(30,41,59,.82); color: #fff; font-size: clamp(13px, 1.8vw, 17px); font-weight: 700; line-height: 1.5; padding: 8px 16px; border-radius: 14px; word-break: keep-all; }
+@media (max-width: 640px) {
+  .vlog-cap { position: static; transform: none; width: auto; max-width: none; border-radius: 0; padding: 10px 14px 14px; }
+  .vlog-top b { display: none; }
+}
+.vlog-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(255,255,255,.5); }
+.vlog-bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #f472b6, #60a5fa); transition: width .1s linear; }
+.vlog-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.vlog-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-left: 6px; }
+.vlog-chips .chip { font-family: 'JetBrains Mono', monospace; min-height: 34px; }
+/* 장면 애니메이션 */
+.v-bob { animation: vbob 1.6s ease-in-out infinite; }
+.v-blink { transform-box: fill-box; transform-origin: center; animation: vblink 3.6s infinite; }
+.v-wave { transform-origin: 0 0; animation: vwave .8s ease-in-out infinite alternate; }
+.v-wrench { transform-origin: 0 0; animation: vwrench .7s ease-in-out infinite alternate; }
+.v-air { animation: vair 1s linear infinite; }
+.v-float { animation: vfloat 1.8s ease-in-out infinite alternate; }
+.v-twinkle { transform-box: fill-box; transform-origin: center; animation: vtwinkle 1.4s ease-in-out infinite; }
+.v-steam { animation: vsteam 1.6s ease-out infinite; }
+.v-pop { transform-box: fill-box; transform-origin: center; animation: vpop .5s cubic-bezier(.3,1.6,.6,1) both; }
+.v-pass { animation: vpass 2.4s ease-in-out infinite alternate; }
+.v-slide { animation: vslide 3s ease-in-out infinite; }
+.v-alarm { animation: valarm .6s steps(2) infinite; }
+.v-shake { transform-box: fill-box; transform-origin: 50% 100%; animation: vshake .35s ease-in-out infinite alternate; }
+.v-type { transform-box: fill-box; transform-origin: left center; animation: vtype 2.8s ease-out infinite; }
+.v-walk { animation: vwalk 6s linear infinite; }
+.v-glow { animation: vglow 1.4s ease-in-out infinite alternate; }
+.v-needle { transform-box: fill-box; transform-origin: 50% 100%; animation: vneedle 3s ease-in-out infinite; }
+@keyframes vbob { 50% { transform: translateY(-4px); } }
+@keyframes vblink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes vwave { from { transform: rotate(-165deg); } to { transform: rotate(-125deg); } }
+@keyframes vwrench { from { transform: rotate(-70deg); } to { transform: rotate(-25deg); } }
+@keyframes vair { from { transform: translateY(0); opacity: .9; } to { transform: translateY(110px); opacity: 0; } }
+@keyframes vfloat { to { transform: translateY(-10px); } }
+@keyframes vtwinkle { 0%, 100% { transform: scale(.4); opacity: .3; } 50% { transform: scale(1.1); opacity: 1; } }
+@keyframes vsteam { from { transform: translateY(0); opacity: .9; } to { transform: translateY(-14px); opacity: 0; } }
+@keyframes vpop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes vpass { to { transform: translateX(-70px); } }
+@keyframes vslide { 0% { transform: translateX(-200px); opacity: 0; } 40%, 100% { transform: translateX(0); opacity: 1; } }
+@keyframes valarm { 50% { opacity: .15; } }
+@keyframes vshake { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes vtype { 0% { transform: scaleX(0); } 40%, 100% { transform: scaleX(1); } }
+@keyframes vwalk { from { transform: translateX(-260px); } to { transform: translateX(260px); } }
+@keyframes vglow { from { opacity: .55; } to { opacity: 1; } }
+@keyframes vneedle { 0% { transform: rotate(-70deg); } 60%, 100% { transform: rotate(35deg); } }
+
+/* ---------- 공정 애니메이션 ---------- */
+.proc-anim svg { display: block; width: 100%; height: auto; font-family: 'Noto Sans KR', sans-serif; }
+.pa-fall { animation: pafall 1.2s linear infinite; }
+.pa-grow { transform-box: fill-box; transform-origin: 50% 100%; animation: pagrow 6s ease-in-out infinite; }
+.pa-shrink { transform-box: fill-box; transform-origin: 50% 100%; animation: pashrink 6s ease-in-out infinite; }
+.pa-coat { transform-box: fill-box; transform-origin: 50% 100%; animation: pacoat 6s ease-in-out infinite; }
+.pa-mask { animation: pamask 6s ease-in-out infinite; }
+.pa-beam { animation: pabeam 6s ease-in-out infinite; }
+.pa-expo { animation: paexpo 6s ease-in-out infinite; }
+.pa-ions { animation: paions 6s linear infinite; }
+.pa-dop { animation: padop 6s ease-in-out infinite; }
+.pa-fill { transform-box: fill-box; transform-origin: 50% 100%; animation: pafill 6s ease-in-out infinite; }
+.pa-over { transform-box: fill-box; transform-origin: 50% 100%; animation: paover 6s ease-in-out infinite; }
+.pa-pad { animation: papad 6s ease-in-out infinite; }
+.pa-saw { animation: pasaw 6s ease-in-out infinite; }
+.pa-disc { animation: padisc 6s ease-in-out infinite; }
+.pa-probe { animation: paprobe 6s ease-in-out infinite; }
+.pa-die { animation: padie 6s linear infinite; }
+.pa-die.bad { animation-name: padiebad; }
+.pa-drop { animation: padrop 6s ease-in-out infinite; }
+.pa-wire { stroke-dasharray: 60; animation: pawire 6s ease-in-out infinite; }
+.pa-mold { animation: pamold 6s ease-in-out infinite; }
+.pa-heat { animation: vglow .9s ease-in-out infinite alternate; }
+@keyframes pafall { from { transform: translateY(-30px); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(60px); opacity: 0; } }
+@keyframes pagrow { 0%, 10% { transform: scaleY(.05); } 70%, 100% { transform: scaleY(1); } }
+@keyframes pashrink { 0%, 10% { transform: scaleY(1); } 75%, 100% { transform: scaleY(0); } }
+@keyframes pacoat { 0% { transform: scaleY(0); } 20%, 100% { transform: scaleY(1); } }
+@keyframes pamask { 0%, 22% { opacity: 0; transform: translateY(-20px); } 32%, 72% { opacity: 1; transform: none; } 80%, 100% { opacity: 0; } }
+@keyframes pabeam { 0%, 36% { opacity: 0; } 42%, 60% { opacity: .8; } 66%, 100% { opacity: 0; } }
+@keyframes paexpo { 0%, 45% { opacity: 0; } 55%, 76% { opacity: 1; fill: #fde68a; } 86%, 100% { opacity: 0; } }
+@keyframes paions { 0%, 75% { opacity: 1; } 85%, 100% { opacity: 0; } }
+@keyframes padop { 0%, 35% { opacity: 0; } 70%, 100% { opacity: 1; } }
+@keyframes pafill { 0%, 10% { transform: scaleY(0); } 45%, 100% { transform: scaleY(1); } }
+@keyframes paover { 0%, 30% { transform: scaleY(0); } 50%, 62% { transform: scaleY(1); } 85%, 100% { transform: scaleY(0); } }
+@keyframes papad { 0%, 55% { transform: translateX(-260px); } 85% { transform: translateX(0); } 100% { transform: translateX(260px); } }
+@keyframes pasaw { 0%, 10% { transform: translateY(-50px); } 45% { transform: translateY(40px); } 55%, 100% { transform: translateY(-50px); } }
+@keyframes padisc { 0%, 45% { transform: translateX(0); opacity: 0; } 50% { opacity: 1; } 80%, 100% { transform: translateX(110px); opacity: 1; } }
+@keyframes paprobe { 0% { transform: translate(0, 0); } 25% { transform: translate(60px, 0); } 50% { transform: translate(60px, 40px); } 75% { transform: translate(0, 40px); } 100% { transform: translate(0, 0); } }
+@keyframes padie { 0%, 8% { fill: #cbd5e1; } 14%, 92% { fill: #4ade80; } 100% { fill: #cbd5e1; } }
+@keyframes padiebad { 0%, 8% { fill: #cbd5e1; } 14%, 92% { fill: #f87171; } 100% { fill: #cbd5e1; } }
+@keyframes padrop { 0% { transform: translateY(-70px); opacity: 0; } 25%, 100% { transform: none; opacity: 1; } }
+@keyframes pawire { 0%, 30% { stroke-dashoffset: 60; } 55%, 100% { stroke-dashoffset: 0; } }
+@keyframes pamold { 0%, 65% { opacity: 0; } 80%, 100% { opacity: .92; } }
+
+.section-title { font-size: 20px; margin: 8px 0 16px; color: var(--text); }
+/* ---------- 장비 사진 ---------- */
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.photo { margin: 0; background: #fff; border: 1px solid #e1eaf3; border-radius: 16px; overflow: hidden; box-shadow: 0 5px 20px rgba(34,65,99,.055); }
+.photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #eef2f7; }
+.photo figcaption { padding: 12px 14px 14px; font-size: 14px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+.photo figcaption b { display: block; color: var(--text); font-size: 15px; margin-bottom: 2px; }
+.photo .credit { display: block; margin-top: 6px; font-size: 12px; color: var(--dim); }
+.photo .credit a { color: inherit; }
+.part-photo { margin-top: 16px; }
+.part-photo img { aspect-ratio: 16 / 9; }
+
 /* ---------- 밝은 테마 보완 (Claude) ---------- */
 /* 회색 보조 글자 대비 4.5:1 이상 */
 :root { --dim: #66788d; }

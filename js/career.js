@@ -19,6 +19,8 @@ function renderCareer(root, sub = 'day') {
 /* ---------- 하루 ---------- */
 const DAY_ART = { '준비': 'cleanroom', '공유': 'sop', '소통': 'meet', '정비': 'pm', '휴식': 'food', '트러블슈팅': 'alarm', '기록': 'sop' };
 function renderDay(body) {
+  renderVlog(body);
+  body.append(el('h2', { class: 'section-title' }, '시간별로 자세히 보기'));
   body.append(el('ol', { class: 'timeline' }, C.day.map((s, i) => el('li', {},
     el('div', { class: 'tl-time' }, s.time),
     el('div', { class: 'card tl-card' },
