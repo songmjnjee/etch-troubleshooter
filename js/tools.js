@@ -67,9 +67,11 @@ function renderDiag(body, param) {
 
     const causes = el('div');
     [...a.causes].sort((x, y) => y.likelihood - x.likelihood).forEach(c => causes.append(el('div', { class: 'cause' },
-      el('div', { class: 'row' }, el('span', {}, c.cause), el('span', {}, c.likelihood + '%')),
+      el('div', { class: 'row' }, el('span', {}, c.cause), el('span', { 'aria-label': `예시 비율 ${c.likelihood}%` }, '예시 ' + c.likelihood + '%')),
       el('div', { class: 'bar' }, el('span', { style: `width:${c.likelihood}%` })))));
-    detail.append(el('div', { class: 'blk' }, el('h3', {}, '예상 원인 (가능성 순)'), causes));
+    detail.append(el('div', { class: 'blk' }, el('h3', {}, '예상 원인 · 예시 비율'),
+      el('p', { class: 'note' }, '비율은 점검 우선순위를 보여 주기 위한 학습용 예시이며, 실제 고장 통계가 아닙니다.'),
+      causes));
 
     const checks = el('div');
     a.checks.forEach((text, i) => {

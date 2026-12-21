@@ -252,6 +252,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 .blk { margin-bottom: 24px; }
 .blk h3 { font-size: 13px; letter-spacing: .1em; color: var(--dim); margin: 0 0 10px; }
 .cause { margin-bottom: 10px; }
+.note { font-size: 13px; color: var(--muted); margin: -4px 0 12px; }
 .cause .row { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 4px; }
 .cause .row span:last-child, .kpi .v, .cons .st, .progress span:first-child { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .bar { height: 10px; background: var(--panel-2); border-radius: 99px; overflow: hidden; }
