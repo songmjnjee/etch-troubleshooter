@@ -222,7 +222,9 @@ button { font-family: inherit; }
 .alarm-links a:hover { background: rgba(248,113,113,.2); }
 
 /* ---------- 현장 도구 ---------- */
-.tabs { display: flex; gap: 6px; margin-bottom: 22px; overflow-x: auto; }
+.tabs { display: flex; gap: 6px; margin-bottom: 22px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a { flex: none; }
 .tabs a { padding: 10px 18px; min-height: 44px; border-radius: 12px; text-decoration: none; color: var(--muted); font-weight: 700; font-size: 15px;
   background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); white-space: nowrap; display: inline-flex; align-items: center; }
 .tabs a.active { color: #0b0618; background: var(--grad); box-shadow: none; }
@@ -368,6 +370,31 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 .quiz-feedback.ok b { color: var(--low); } .quiz-feedback.no b { color: var(--high); }
 .wrong-list { padding-left: 18px; color: var(--muted); line-height: 1.7; }
 .wrong-list b { color: var(--text); }
+
+/* ---------- 직무 가이드 · 면접 ---------- */
+.timeline { list-style: none; padding: 0; margin: 0; position: relative; display: grid; gap: 14px; }
+.timeline::before { content: ''; position: absolute; left: 66px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--violet), var(--cyan)); opacity: .5; }
+.timeline li { display: grid; grid-template-columns: 56px 1fr; gap: 24px; align-items: start; }
+.tl-time { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--cyan); padding-top: 18px; text-align: right; position: relative; }
+.tl-time::after { content: ''; position: absolute; right: -16px; top: 24px; width: 10px; height: 10px; border-radius: 50%; background: var(--violet); box-shadow: 0 0 10px var(--violet); }
+.tl-card h3 { margin: 6px 0 6px; } .tl-card p { margin: 0 0 10px; color: var(--muted); line-height: 1.65; word-break: keep-all; }
+.tl-card .tag, .rule .num { font-size: 12px; font-weight: 700; color: var(--pink); }
+.month-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.checklist label { display: flex; gap: 10px; align-items: flex-start; min-height: 40px; padding: 8px 0; cursor: pointer; line-height: 1.5; word-break: keep-all; }
+.checklist input { width: 20px; height: 20px; accent-color: var(--low); flex: none; margin-top: 2px; }
+.checklist input:checked + span { color: var(--dim); text-decoration: line-through; }
+.rule-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.rule h3 { margin: 6px 0; } .rule p { margin: 0; color: var(--muted); line-height: 1.6; word-break: keep-all; }
+.loto-picked { padding-left: 22px; margin: 0 0 12px; line-height: 1.9; color: var(--low); font-weight: 700; }
+.loto-opts { display: grid; gap: 10px; }
+.quiz textarea { width: 100%; box-sizing: border-box; background: var(--bg-2); color: var(--text); border: 1px solid var(--line); border-radius: 14px; padding: 14px; font: inherit; font-size: 16px; line-height: 1.6; resize: vertical; margin-top: 6px; }
+.quiz textarea:focus { outline: 2px solid var(--violet); outline-offset: 1px; }
+.frame { margin-top: 16px; padding: 16px 18px; border-radius: 14px; background: rgba(168,85,247,.08); box-shadow: inset 0 0 0 1px rgba(168,85,247,.35); }
+.frame h3 { margin: 4px 0 8px; font-size: 16px; } .frame ol { margin: 0 0 12px; padding-left: 20px; line-height: 1.8; word-break: keep-all; }
+@media (max-width: 640px) {
+  .timeline::before { left: 50px; } .timeline li { grid-template-columns: 44px 1fr; gap: 18px; } .tl-time { font-size: 13px; }
+}
 
 /* ---------- 반응형 ---------- */
 @media (max-width: 1000px) {

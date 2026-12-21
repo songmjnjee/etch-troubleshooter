@@ -66,9 +66,9 @@ function renderHome(root) {
     { icon: 'compass', who: '고등학생 · 진로 탐색', title: '반도체가 뭔지 궁금해요', desc: '어려운 수식 없이, 비유와 그림으로 반도체가 만들어지는 과정을 따라가요.',
       steps: ['반도체 8대 공정 한눈에 보기', '공정 체험실에서 직접 깎아 보기', '식각이 뭐예요? (쉬운 설명)'], href: '#/process', go: '공정 여행 시작' },
     { icon: 'cap', who: '반도체학과 대학생', title: '수업 내용을 정리하고 싶어요', desc: '쉬운 설명과 심화 설명을 오가며 핵심 개념을 정리하고, 면접 포인트까지 챙겨요.',
-      steps: ['공정별 심화 설명', '식각 핵심 개념 7가지 + 면접 포인트', '장비 부품과 고장 원리'], href: '#/etch', go: '식각 배우기' },
+      steps: ['공정별 심화 설명', '식각 핵심 개념 7가지 + 면접 포인트', '용어 퀴즈 → 면접 예상 질문 연습'], href: '#/etch', go: '식각 배우기' },
     { icon: 'wrench', who: '장비회사 신입사원', title: '현장 업무가 낯설어요', desc: '장비 구조를 익히고, 알람 대응부터 예방정비까지 CS엔지니어의 업무를 연습해요.',
-      steps: ['장비 해부도로 구조 익히기', '알람 진단 · 점검 순서 연습', '조치 기록 · PM 관리 체험'], href: '#/equipment', go: '장비 해부도 보기' }
+      steps: ['장비 해부도로 구조 익히기', '알람 진단 · 점검 순서 연습', 'CS엔지니어의 하루 · 첫 달 체크리스트'], href: '#/equipment', go: '장비 해부도 보기' }
   ];
   const who = el('section', { class: 'section' }, el('div', { class: 'container' },
     el('div', { class: 'section-head' }, el('p', { class: 'kicker' }, 'Choose your path'), el('h2', {}, '당신은 어디서 출발하나요?'),
@@ -98,9 +98,11 @@ function renderHome(root) {
     ['02', '식각 배우기', '플라즈마, 선택비, 이방성… 핵심 개념을 그림으로.', '#/etch'],
     ['03', '장비 해부도', '식각 장비 속 부품 10개를 눌러 역할과 고장 증상 보기.', '#/equipment'],
     ['04', '현장 도구', '알람 진단, 조치 기록, PM 대시보드로 실무 체험.', '#/tools'],
-    ['05', '용어 사전 · 퀴즈', `용어 ${GLOSSARY.terms.length}개를 카드로 익히고 10문제 퀴즈·오답 노트로 복습.`, '#/words']
+    ['05', '용어 사전 · 퀴즈', `용어 ${GLOSSARY.terms.length}개를 카드로 익히고 10문제 퀴즈·오답 노트로 복습.`, '#/words'],
+    ['06', '신입 직무 가이드', 'CS엔지니어의 하루, 첫 달 체크리스트, 안전 수칙과 LOTO 게임.', '#/career'],
+    ['07', '면접 대비', '예상 질문 14개와 답변 틀, 60초 타이머, 퀴즈 오답으로 연습.', '#/career/interview']
   ];
-  const soon = [['06', '신입 직무 가이드', 'CS엔지니어의 하루와 첫 달 체크리스트'], ['07', '진로 가이드', '장비회사 직무와 준비 로드맵']];
+  const soon = [['08', '진로 가이드', '장비회사 직무와 준비 로드맵']];
   const what = el('section', { class: 'section', style: 'padding-top:0' }, el('div', { class: 'container' },
     el('div', { class: 'section-head' }, el('p', { class: 'kicker' }, 'What you can do'), el('h2', {}, '읽는 공부 말고, 눌러 보는 공부')),
     el('div', { class: 'feature-grid' }, features.map(([n, t, d, h]) => el('a', { class: 'feature', href: h },
@@ -317,6 +319,7 @@ const PAGES = {
   equipment: [renderEquipment, '장비 해부도 · 칩을 새기다'],
   lab: [renderLab, '공정 체험실 · 칩을 새기다'],
   words: [renderWords, '용어 사전 · 퀴즈 · 칩을 새기다'],
+  career: [renderCareer, '직무 가이드 · 면접 · 칩을 새기다'],
   tools: [renderTools, '현장 도구 · 칩을 새기다']
 };
 let firstRoute = true;
