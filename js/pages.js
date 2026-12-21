@@ -97,9 +97,10 @@ function renderHome(root) {
     ['01', '공정 한눈에', '웨이퍼부터 패키징까지 8단계를 클릭하며 따라가요.', '#/process'],
     ['02', '식각 배우기', '플라즈마, 선택비, 이방성… 핵심 개념을 그림으로.', '#/etch'],
     ['03', '장비 해부도', '식각 장비 속 부품 10개를 눌러 역할과 고장 증상 보기.', '#/equipment'],
-    ['04', '현장 도구', '알람 진단, 조치 기록, PM 대시보드로 실무 체험.', '#/tools']
+    ['04', '현장 도구', '알람 진단, 조치 기록, PM 대시보드로 실무 체험.', '#/tools'],
+    ['05', '용어 사전 · 퀴즈', `용어 ${GLOSSARY.terms.length}개를 카드로 익히고 10문제 퀴즈·오답 노트로 복습.`, '#/words']
   ];
-  const soon = [['05', '용어 사전 · 퀴즈', '헷갈리는 용어를 퀴즈로 복습'], ['06', '신입 직무 가이드', 'CS엔지니어의 하루와 첫 달 체크리스트'], ['07', '진로 가이드', '장비회사 직무와 준비 로드맵']];
+  const soon = [['06', '신입 직무 가이드', 'CS엔지니어의 하루와 첫 달 체크리스트'], ['07', '진로 가이드', '장비회사 직무와 준비 로드맵']];
   const what = el('section', { class: 'section', style: 'padding-top:0' }, el('div', { class: 'container' },
     el('div', { class: 'section-head' }, el('p', { class: 'kicker' }, 'What you can do'), el('h2', {}, '읽는 공부 말고, 눌러 보는 공부')),
     el('div', { class: 'feature-grid' }, features.map(([n, t, d, h]) => el('a', { class: 'feature', href: h },
@@ -315,6 +316,7 @@ const PAGES = {
   etch: [renderEtch, '식각 배우기 · 칩을 새기다'],
   equipment: [renderEquipment, '장비 해부도 · 칩을 새기다'],
   lab: [renderLab, '공정 체험실 · 칩을 새기다'],
+  words: [renderWords, '용어 사전 · 퀴즈 · 칩을 새기다'],
   tools: [renderTools, '현장 도구 · 칩을 새기다']
 };
 let firstRoute = true;

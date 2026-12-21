@@ -6,6 +6,13 @@ const MCOLOR = { 1: '#4b4380', 7: '#9d94dd', 2: '#22d3ee', 3: '#f472b6', 4: '#fd
 const LEGEND = [[1, '실리콘'], [2, '산화막'], [3, '감광액'], [4, '빛 받은 감광액'], [5, '도핑 영역'], [6, '금속']];
 const OPENINGS = [[30, 45], [75, 90]];
 const inOpening = x => OPENINGS.some(([a, b]) => x >= a && x < b);
+// 식각 속도(한 번 문지를 때 칸이 깎일 확률). 파워를 올리면 빨라지지만 선택비가 떨어지고 손상이 커진다.
+const RF_LEVELS = [
+  { name: '낮음', ox: .22, pr: .012, si: .035 },
+  { name: '보통', ox: .45, pr: .035, si: .08 },
+  { name: '높음', ox: .75, pr: .11, si: .2 }
+];
+const WET_RATE = { ox: .5, pr: .01, si: .005 };
 
 const LAB_STEPS = [
   { id: 'polish', name: '웨이퍼 연마', proc: 0,
@@ -83,6 +90,7 @@ function spawn(x, y, color, ty) {
 const IMPL = {
   polish: {
     r: 3.6,
+    brush: { min: 2, max: 8, label: '연마 패드 크기' },
     setup() { lab.s = { total: countM(m => m === M.RGH) || 1, prog: 0 }; },
     move(p, last) {
       strokePoints(last, p, 1, (x, y) => circleCells(x, y, IMPL.polish.r, (cx, cy) => {
@@ -214,9 +222,10 @@ const IMPL = {
   },
 
   etch: {
-    r: 4.5,
+    r: 4.5, // 브러시 반지름(칸)
+    brush: { min: 1.5, max: 9, label: '식각 크기 (플라즈마 영역)' },
     setup() {
-      lab.s = { mode: 'dry', snap: lab.g.slice(), initPR: countM(m => m === M.PR) || 1, siLost: 0, under: 0, cleared: false,
+      lab.s = { mode: 'dry', power: 1, snap: lab.g.slice(), initPR: countM(m => m === M.PR) || 1, siLost: 0, under: 0, cleared: false,
         initOx: countM((m, x) => m === M.OX && inOpening(x)) || 1, prog: 0 };
     },
     removable(x, y, wet) {
@@ -235,7 +244,8 @@ const IMPL = {
           if (m !== M.E && this.removable(cx, cy, wet)) cand.push([cx, cy, m]);
         });
         for (const [cx, cy, m] of cand) {
-          const pr = m === M.OX ? (wet ? .5 : .45) : m === M.PR ? (wet ? .01 : .035) : (m === M.SI || m === M.DOP) ? (wet ? .005 : .08) : 0;
+          const P = wet ? WET_RATE : RF_LEVELS[s.power];
+          const pr = m === M.OX ? P.ox : m === M.PR ? P.pr : (m === M.SI || m === M.DOP) ? P.si : 0;
           if (Math.random() < pr) {
             setM(cx, cy, M.E);
             if (m === M.SI) s.siLost++;
@@ -267,7 +277,7 @@ const IMPL = {
       for (let y = oxTop(); y < LAB.SURF; y++) for (let x = 0; x < LAB.COLS; x++) if (inOpening(x) && getM(x, y) === M.OX) setM(x, y, M.E);
       s.prog = 1;
       const r = this.score();
-      lab.res.etch = { score: r.sc, grade: r.grade, siLost: s.siLost, under: s.under, prLoss: r.prLoss, mode: s.mode, auto };
+      lab.res.etch = { score: r.sc, grade: r.grade, siLost: s.siLost, under: s.under, prLoss: r.prLoss, mode: s.mode, power: s.power, auto };
       let msg = `식각 완료! 등급 ${r.grade} (${r.sc}점)`;
       if (s.under > 20) msg += ' · 패턴 밖까지 깎였어요';
       else if (s.siLost > 25) msg += ' · 과식각으로 실리콘이 상했어요';
@@ -286,20 +296,28 @@ const IMPL = {
         [['dry', '건식 (플라즈마)'], ['wet', '습식 (약품)']].map(([v, label]) => el('button', {
           'aria-pressed': String(s.mode === v), disabled: isDone() ? '' : null, onclick: () => { s.mode = v; renderPanel(); }
         }, label)));
-      box.append(seg,
+      box.append(seg);
+      if (s.mode === 'dry') box.append(el('div', { class: 'ctl-label' }, 'RF 파워'),
+        el('div', { class: 'seg', role: 'group', 'aria-label': 'RF 파워' },
+          RF_LEVELS.map((lv, i) => el('button', {
+            'aria-pressed': String(s.power === i), disabled: isDone() ? '' : null, onclick: () => { s.power = i; renderPanel(); }
+          }, lv.name))));
+      box.append(
         el('div', { class: 'lamp' + (s.cleared ? ' on' : '') }, s.cleared ? '끝점 신호: 검출! 이제 멈추세요' : '끝점 신호: 대기 중'),
         el('div', { class: 'row-actions', style: 'margin:0' },
           el('button', { class: 'btn' + (s.cleared ? ' primary' : ''), disabled: s.cleared && !isDone() ? null : '', onclick: () => this.finish(false) }, '식각 완료'),
-          el('button', { class: 'btn', disabled: isDone() ? '' : null, onclick: () => { const mode = s.mode; lab.g.set(s.snap); this.setup(); lab.s.mode = mode; renderPanel(); } }, '처음부터 다시 깎기')));
+          el('button', { class: 'btn', disabled: isDone() ? '' : null, onclick: () => { const { mode, power } = s; lab.g.set(s.snap); this.setup(); Object.assign(lab.s, { mode, power }); renderPanel(); } }, '처음부터 다시 깎기')));
     },
     stats() {
       const s = lab.s, r = this.score();
-      return [['구멍 속 산화막 제거', pct(s.prog)], ['감광액 손실', pct(r.prLoss)], ['실리콘 손상', `${s.siLost}칸`], ['패턴 밖 손상', `${s.under}칸`], ['예상 등급', s.cleared ? `${r.grade} (${r.sc}점)` : '끝점 전']];
+      const P = s.mode === 'wet' ? WET_RATE : RF_LEVELS[s.power];
+      return [['선택비 (산화막 : 감광액)', `${Math.round(P.ox / P.pr)} : 1`], ['구멍 속 산화막 제거', pct(s.prog)], ['감광액 손실', pct(r.prLoss)], ['실리콘 손상', `${s.siLost}칸`], ['패턴 밖 손상', `${s.under}칸`], ['예상 등급', s.cleared ? `${r.grade} (${r.sc}점)` : '끝점 전']];
     }
   },
 
   implant: {
     r: 5,
+    brush: { min: 2, max: 10, label: '이온 빔 폭' },
     setup() { lab.s = { phase: 'strip', strip: -1, targets: [], prog: 0 }; },
     tick(dt) {
       const s = lab.s, top = oxTop();
@@ -349,6 +367,7 @@ const IMPL = {
 
   metal: {
     r: 1.7,
+    brush: { min: 1, max: 4, label: '배선 굵기' },
     setup() {
       const pick = side => {
         const cols = [];
@@ -558,6 +577,7 @@ function renderPanel() {
     el('h2', { style: 'margin:2px 0 10px;font-size:28px' }, st.name, st.star ? el('span', { class: 'nav-new', style: 'font-size:12px;vertical-align:6px' }, 'FOCUS') : null),
     el('p', { class: 'mission' }, done ? '✓ 완료했어요! 아래 "다음 공정"으로 넘어가세요.' : st.mission));
   const controls = el('div', { class: 'lab-controls' });
+  if (im.brush && !done) controls.append(brushControl(im));
   im.controls?.(controls);
   if (controls.childNodes.length) box.append(controls);
   labEls.stats = el('ul', { class: 'lab-stats' });
@@ -568,6 +588,26 @@ function renderPanel() {
     el('button', { class: 'btn' + (done ? ' primary' : ''), disabled: done ? null : '', onclick: () => { lab.step++; startStep(); } }, '다음 공정 →'),
     im.auto && !done ? el('button', { class: 'btn small', onclick: () => im.auto(), title: '마우스로 조작하기 어려울 때 사용하세요' }, '자동 진행') : null,
     el('a', { class: 'btn small', href: '#/process', onclick: () => { procIdx = st.proc; } }, '이 공정 설명 보기')));
+}
+
+// 브러시 크기 슬라이더 (키보드 [ ] 로도 조절)
+function brushControl(im) {
+  const b = im.brush, out = el('output', {}, '');
+  const fmt = () => { out.textContent = `${(im.r * 2 * 10).toFixed(0)}nm`; };
+  const input = el('input', { type: 'range', min: b.min, max: b.max, step: .5, value: im.r, 'aria-label': b.label });
+  input.oninput = () => { im.r = +input.value; fmt(); };
+  fmt();
+  labEls.brush = input;
+  return el('label', { class: 'brush' },
+    el('span', { class: 'ctl-label' }, b.label, ' ', el('kbd', {}, '['), el('kbd', {}, ']')),
+    el('div', { class: 'brush-row' }, input, out));
+}
+
+function nudgeBrush(d) {
+  const im = impl();
+  if (!im?.brush || isDone()) return;
+  im.r = Math.max(im.brush.min, Math.min(im.brush.max, im.r + d));
+  if (labEls.brush) { labEls.brush.value = im.r; labEls.brush.dispatchEvent(new Event('input')); }
 }
 
 let statsAt = 0;
@@ -685,6 +725,15 @@ function renderLab(root) {
   const end = () => { if (pressed) { pressed = false; last = null; impl().up?.(); if (impl().view === 'package') canvas.style.cursor = 'grab'; } };
   canvas.onpointerup = end; canvas.onpointercancel = end;
   canvas.onpointerleave = () => { lab.hover = null; };
+  // 캔버스 위에서 휠을 굴려도 브러시 크기 조절
+  canvas.addEventListener('wheel', e => { if (!impl().brush) return; e.preventDefault(); nudgeBrush(e.deltaY < 0 ? .5 : -.5); }, { passive: false });
+  if (!window.__labKeys) {
+    window.__labKeys = true;
+    document.addEventListener('keydown', e => {
+      if (!labEls.canvas?.isConnected || /input|textarea|select/i.test(e.target.tagName)) return;
+      if (e.key === '[') nudgeBrush(-.5); else if (e.key === ']') nudgeBrush(.5);
+    });
+  }
 
   // 애니메이션 루프 (페이지를 떠나면 자동 정지)
   let prev = performance.now();
