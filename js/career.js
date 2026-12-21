@@ -19,7 +19,8 @@ function renderCareer(root, sub = 'day') {
 /* ---------- 하루 ---------- */
 const DAY_ART = { '준비': 'cleanroom', '공유': 'sop', '소통': 'meet', '정비': 'pm', '휴식': 'food', '트러블슈팅': 'alarm', '기록': 'sop' };
 function renderDay(body) {
-  renderVlog(body);
+  renderVlog(body, 'cs');
+  body.append(el('p', { class: 'note-small', style: 'margin:-12px 0 24px' }, '다른 엔지니어의 하루도 궁금하다면 ', el('a', { href: '#/vlog' }, '엔지니어 브이로그 →')));
   body.append(el('h2', { class: 'section-title' }, '시간별로 자세히 보기'));
   body.append(el('ol', { class: 'timeline' }, C.day.map((s, i) => el('li', {},
     el('div', { class: 'tl-time' }, s.time),

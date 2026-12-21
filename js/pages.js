@@ -48,19 +48,28 @@ function renderHome(root) {
     el('div', { class: 'container' },
       el('div', { class: 'hero-grid' },
         el('div', {},
-          el('p', { class: 'eyebrow' }, el('span', { class: 'dot' }), 'Semiconductor · Etch Process'),
+          el('p', { class: 'eyebrow' }, el('span', { class: 'dot' }), 'Semiconductor · 8 Processes'),
           el('h1', {}, '칩을 새기다'),
           el('p', { class: 'en' }, 'Carve the Chip'),
-          el('p', { class: 'tagline', html: '머리카락 굵기의 <strong>수천 분의 1</strong>. 빛나는 플라즈마로 회로를 새기는 기술, <strong>식각</strong>.<br>고등학생부터 장비회사 신입사원까지, 클릭 몇 번으로 반도체 공정의 문을 열어 보세요.' }),
+          el('p', { class: 'tagline', html: '머리카락 굵기의 <strong>수천 분의 1</strong>. 모래 속 규소가 <strong>8대 공정</strong>을 거쳐 칩이 되기까지.<br>고등학생부터 장비회사 신입사원까지, 클릭 몇 번으로 반도체 공정과 엔지니어의 세계를 열어 보세요.' }),
           el('div', { class: 'cta' },
-            el('a', { class: 'btn-neon', href: '#/process' }, '지금 시작하기 →'),
-            el('a', { class: 'btn-ghost', href: '#/equipment' }, '장비 속 들여다보기'))),
+            el('a', { class: 'btn-neon', href: '#/process' }, '8대 공정 시작하기 →'),
+            el('a', { class: 'btn-ghost', href: '#/vlog' }, '엔지니어 브이로그 보기'))),
         el('figure', { class: 'etch-visual', style: 'margin:0' },
           el('figcaption', {}, el('span', {}, 'Etching · 식각 원리'), el('span', {}, 'Cross-section')),
           el('div', { html: HERO_SVG }))),
       el('div', { class: 'stats' },
         [[LEARN.process.length, '반도체 8대 공정'], [LEARN.etch.length, '식각 핵심 개념'], [LEARN.parts.length, '장비 부품 해부'], [ALARMS.length, '현장 알람 시나리오']]
           .map(([n, l]) => el('div', { class: 'stat' }, el('b', {}, String(n)), el('span', {}, l))))));
+
+  const vlogBox = el('div', {});
+  const vlogSec = el('section', { class: 'section' }, el('div', { class: 'container' },
+    el('div', { class: 'section-head' }, el('p', { class: 'kicker' }, 'Engineer Vlog · NEW'), el('h2', {}, '반도체 엔지니어의 하루, 브이로그로 보기'),
+      el('p', {}, '방진복 입은 캐릭터를 따라 CS·공정·설비·수율·패키지 엔지니어의 하루를 구경해요.')),
+    el('div', { class: 'home-vlog' }, vlogBox,
+      el('nav', { class: 'home-vlog-list', 'aria-label': '엔지니어 브이로그 목록' }, Object.entries(VLOGS).map(([k, v]) =>
+        el('a', { class: 'vlog-pick', href: '#/vlog/' + k }, vlogAvatar(k), el('span', {}, el('b', {}, v.name + '의 하루'), el('small', {}, v.where))))))));
+  renderVlog(vlogBox, 'cs');
 
   const personas = [
     { icon: 'compass', who: '고등학생 · 진로 탐색', title: '반도체가 뭔지 궁금해요', desc: '어려운 수식 없이, 비유와 그림으로 반도체가 만들어지는 과정을 따라가요.',
@@ -72,7 +81,7 @@ function renderHome(root) {
   ];
   const who = el('section', { class: 'section' }, el('div', { class: 'container' },
     el('div', { class: 'section-head' }, el('p', { class: 'kicker' }, 'Choose your path'), el('h2', {}, '당신은 어디서 출발하나요?'),
-      el('p', {}, '같은 식각이라도 궁금한 건 다르니까. 나에게 맞는 길을 골라 보세요.')),
+      el('p', {}, '같은 반도체라도 궁금한 건 다르니까. 나에게 맞는 길을 골라 보세요.')),
     el('div', { class: 'persona-grid' }, personas.map(p => el('a', { class: 'persona', href: p.href },
       icon(p.icon), el('span', { class: 'who' }, p.who), el('h3', {}, p.title), el('p', {}, p.desc),
       el('ol', {}, p.steps.map(s => el('li', {}, s))), el('span', { class: 'go' }, p.go + ' →'))))));
@@ -94,23 +103,22 @@ function renderHome(root) {
       el('div', { class: 'wafer-mini', 'aria-hidden': 'true', html: `<svg viewBox="0 0 220 220"><defs><radialGradient id="wmg" cx="35%" cy="30%"><stop offset="0" stop-color="#e9e5ff"/><stop offset=".5" stop-color="#8b80c9"/><stop offset=".8" stop-color="#5b9fc9"/><stop offset="1" stop-color="#3b3470"/></radialGradient></defs><circle cx="110" cy="110" r="100" fill="url(#wmg)"/>${waferDies.join('')}</svg>` }))));
 
   const features = [
-    ['01', '공정 한눈에', '웨이퍼부터 패키징까지 8단계를 클릭하며 따라가요.', '#/process'],
-    ['02', '식각 배우기', '플라즈마, 선택비, 이방성… 핵심 개념을 그림으로.', '#/etch'],
-    ['03', '장비 해부도', '식각 장비 속 부품 10개를 눌러 역할과 고장 증상 보기.', '#/equipment'],
-    ['04', '현장 도구', '알람 진단, 조치 기록, PM 대시보드로 실무 체험.', '#/tools'],
+    ['01', '엔지니어 브이로그', 'CS·공정·설비·수율·패키지 엔지니어 5명의 하루를 애니메이션으로.', '#/vlog'],
+    ['02', '공정 한눈에', '8대 공정마다 애니메이션, 진행 순서, 장비, 핵심 지표, 자주 생기는 문제까지.', '#/process'],
+    ['03', '식각 배우기', '8대 공정 중 식각을 한 단계 더 깊이: 플라즈마, 선택비, 이방성.', '#/etch'],
+    ['04', '장비 해부도', '식각 장비 속 부품 10개와 실제 장비 사진.', '#/equipment'],
     ['05', '용어 사전 · 퀴즈', `용어 ${GLOSSARY.terms.length}개를 카드로 익히고 10문제 퀴즈·오답 노트로 복습.`, '#/words'],
     ['06', '신입 직무 가이드', 'CS엔지니어의 하루, 첫 달 체크리스트, 안전 수칙과 LOTO 게임.', '#/career'],
-    ['07', '면접 대비', '예상 질문 14개와 답변 틀, 60초 타이머, 퀴즈 오답으로 연습.', '#/career/interview']
+    ['07', '면접 대비', '예상 질문 14개와 답변 틀, 60초 타이머, 퀴즈 오답으로 연습.', '#/career/interview'],
+    ['08', '진로 가이드', '반도체 회사 지도, 직무 9가지 비교, 나에게 맞는 직무 테스트, 준비 로드맵.', '#/path'],
+    ['09', '현장 도구', '알람 진단, 조치 기록, PM 대시보드로 실무 체험.', '#/tools']
   ];
-  const soon = [['08', '진로 가이드', '장비회사 직무와 준비 로드맵']];
   const what = el('section', { class: 'section', style: 'padding-top:0' }, el('div', { class: 'container' },
     el('div', { class: 'section-head' }, el('p', { class: 'kicker' }, 'What you can do'), el('h2', {}, '읽는 공부 말고, 눌러 보는 공부')),
     el('div', { class: 'feature-grid' }, features.map(([n, t, d, h]) => el('a', { class: 'feature', href: h },
-      el('span', { class: 'num' }, n), el('h3', {}, t), el('p', {}, d)))),
-    el('div', { class: 'feature-grid', style: 'margin-top:16px' }, soon.map(([n, t, d]) => el('div', { class: 'feature soon', 'aria-disabled': 'true' },
       el('span', { class: 'num' }, n), el('h3', {}, t), el('p', {}, d))))));
 
-  root.append(hero, who, banner, what);
+  root.append(hero, vlogSec, who, banner, what);
 }
 
 /* ================= 공정 한눈에 ================= */
@@ -124,12 +132,13 @@ function renderProcess(root) {
     wrap.append(el('section', { class: 'page-head' },
       el('p', { class: 'kicker' }, 'Process Map'),
       el('h1', {}, '반도체는 이렇게 ', el('em', {}, '만들어져요')),
-      el('p', { class: 'lead' }, '모래에서 칩이 되기까지 8단계. 동그라미를 눌러 각 공정을 살펴보세요. 분홍색 테두리가 이 앱의 주인공, 식각이에요.')));
+      el('p', { class: 'lead' }, '모래에서 칩이 되기까지 8단계. 동그라미를 눌러 각 공정의 원리, 진행 순서, 장비, 핵심 지표, 자주 생기는 문제를 살펴보세요.')));
 
     wrap.append(el('div', { class: 'flow', role: 'tablist', 'aria-label': '8대 공정' }, LEARN.process.map((s, i) => el('button', {
-      class: 'step' + (i === procIdx ? ' active' : '') + (s.star ? ' star' : ''), role: 'tab', 'aria-selected': String(i === procIdx),
+      class: 'step' + (i === procIdx ? ' active' : ''), role: 'tab', 'aria-selected': String(i === procIdx),
       onclick: () => { procIdx = i; draw(); }
-    }, s.star ? el('span', { class: 'star-tag' }, 'FOCUS') : null, el('span', { class: 'ball' }, String(s.no)), el('span', { class: 'lbl' }, s.name)))));
+    }, el('span', { class: 'ball' }, String(s.no)), el('span', { class: 'lbl' }, s.name)))));
+    const D = PROCESS_DETAIL[p.id];
 
     const lv = getLevel();
     wrap.append(el('div', { class: 'card glow', role: 'tabpanel' },
@@ -143,10 +152,20 @@ function renderProcess(root) {
           el('div', { class: 'analogy' }, '💡 한 줄 비유: ' + p.analogy),
           el('p', { class: 'body-text' }, lv === 'easy' ? p.easy : p.deep))),
       el('div', { class: 'kw' }, p.keywords.map(k => el('span', {}, k))),
+      el('div', { class: 'pd' },
+        el('section', { class: 'pd-why' }, el('h3', {}, '🎯 왜 하나요?'), el('p', {}, D.why)),
+        el('section', { class: 'pd-steps' }, el('h3', {}, '🔁 진행 순서'),
+          el('ol', {}, D.steps.map(s => el('li', {}, s)))),
+        el('div', { class: 'pd-grid' },
+          el('section', {}, el('h3', {}, '🛠 주요 장비'), el('ul', { class: 'pd-tags' }, D.tools.map(s => el('li', {}, s)))),
+          el('section', {}, el('h3', {}, '📏 핵심 지표'), el('ul', { class: 'pd-tags' }, D.metrics.map(s => el('li', {}, s)))),
+          el('section', {}, el('h3', {}, '⚠️ 자주 생기는 문제'), el('ul', { class: 'pd-list' }, D.issues.map(s => el('li', {}, s)))),
+          el('section', {}, el('h3', {}, '👷 이 공정과 함께하는 직무'), el('div', { class: 'pd-jobs' }, D.jobs.map(([k, n]) => el('a', { href: '#/vlog/' + k }, vlogAvatar(k), n + '의 하루 →'))))),
+        el('details', { class: 'pd-point' }, el('summary', {}, '💬 면접 한 줄: ' + D.point[0]), el('p', {}, D.point[1]))),
       el('div', { class: 'row-actions' },
         el('button', { class: 'btn', disabled: procIdx === 0 ? '' : null, onclick: () => { procIdx--; draw(); } }, '← 이전 공정'),
         el('button', { class: 'btn', disabled: procIdx === LEARN.process.length - 1 ? '' : null, onclick: () => { procIdx++; draw(); } }, '다음 공정 →'),
-        p.star ? el('a', { class: 'btn primary', href: '#/etch' }, '식각 자세히 배우기 →') : null,
+        D.more ? el('a', { class: 'btn primary', href: D.more[0] }, D.more[1] + ' →') : null,
         el('a', { class: 'btn', href: '#/lab' }, '🎮 공정 직접 해 보기'))));
   }
   draw();
@@ -342,6 +361,8 @@ const PAGES = {
   lab: [renderLab, '공정 체험실 · 칩을 새기다'],
   words: [renderWords, '용어 사전 · 퀴즈 · 칩을 새기다'],
   career: [renderCareer, '직무 가이드 · 면접 · 칩을 새기다'],
+  vlog: [renderVlogPage, '엔지니어 브이로그 · 칩을 새기다'],
+  path: [renderPath, '진로 가이드 · 칩을 새기다'],
   tools: [renderTools, '현장 도구 · 칩을 새기다']
 };
 let firstRoute = true;

@@ -2,7 +2,8 @@
 const VC = { line: '#94a3b8', suit: '#ffffff', skin: '#ffe4d6', eye: '#334155', blush: '#fda4af', mask: '#bfdbfe', blue: '#60a5fa', ink: '#1e3a5f' };
 
 // 캐릭터. (x, y)는 발 아래 중심. pose: idle | wave | up | work | think | thumb
-function chibi({ x, y, s = 1, suit = true, boot = VC.blue, shirt = '#93c5fd', pose = 'idle', flip = false, anim = 'v-bob', delay = 0 }) {
+function chibi({ x, y, s = 1, suit = true, boot = VC.blue, shirt = '#93c5fd', pose = 'idle', flip = false, anim = 'v-bob', delay = 0, tag = 'CS' }) {
+  const tw = tag.length > 2 ? 22 : 16;
   // 팔 각도: 양수일수록 몸 바깥쪽으로 들어 올림
   const armL = pose === 'up' ? 150 : 22, armR = { up: 150, think: 165, thumb: 150 }[pose] ?? 22;
   const sleeve = suit ? VC.suit : shirt;
@@ -26,7 +27,7 @@ function chibi({ x, y, s = 1, suit = true, boot = VC.blue, shirt = '#93c5fd', po
     <rect x="-17" y="-20" width="13" height="20" rx="6" fill="${boot}"/><rect x="4" y="-20" width="13" height="20" rx="6" fill="${boot}"/>
     ${arm(-1, armL)}
     <rect x="-27" y="-64" width="54" height="50" rx="22" fill="${suit ? VC.suit : shirt}" stroke="${VC.line}" stroke-width="1.5"/>
-    ${suit ? `<path d="M0 -62v40" stroke="#e2e8f0" stroke-width="2"/><rect x="5" y="-52" width="16" height="10" rx="3" fill="${boot}"/><text x="13" y="-44.5" font-size="7" font-weight="800" fill="#fff" text-anchor="middle">CS</text>` : ''}
+    ${suit ? `<path d="M0 -62v40" stroke="#e2e8f0" stroke-width="2"/><rect x="5" y="-52" width="${tw}" height="10" rx="3" fill="${boot}"/><text x="${5 + tw / 2}" y="-44.5" font-size="7" font-weight="800" fill="#fff" text-anchor="middle" ${flip ? `transform="scale(-1 1)" style="transform-box:fill-box;transform-origin:center"` : ''}>${tag}</text>` : ''}
     ${rightArm}${wrench}${head}`;
   return `<g transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})"><g class="${anim}" style="animation-delay:${delay}s">${body}</g></g>`;
 }
@@ -55,7 +56,7 @@ const vb = {
   sign: (x, y, t, bg = '#fff', c = VC.ink) => `<g transform="translate(${x} ${y})"><rect x="0" y="0" width="${t.length * 13 + 24}" height="30" rx="15" fill="${bg}" stroke="${VC.line}" stroke-width="1.5"/><text x="${(t.length * 13 + 24) / 2}" y="20" font-size="13" font-weight="800" fill="${c}" text-anchor="middle">${t}</text></g>`
 };
 
-const VLOG = [
+const VLOG_CS = [
   { time: '07:30', title: '출근 · 방진복 입기', cap: '방진복 입고 에어샤워 슝— 먼지야 안녕! 👋',
     svg: () => vb.room() + `<rect x="40" y="120" width="120" height="170" rx="14" fill="#e0e7ff" stroke="${VC.line}" stroke-width="2"/><path d="M100 124v162" stroke="${VC.line}" stroke-width="2"/><circle cx="90" cy="200" r="3" fill="${VC.line}"/><circle cx="110" cy="200" r="3" fill="${VC.line}"/>` +
       `<rect x="220" y="60" width="200" height="230" rx="30" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="3"/>` + vb.sign(262, 70, 'AIR SHOWER', '#fff', '#0284c7') +
@@ -69,7 +70,7 @@ const VLOG = [
   { time: '08:30', title: '고객사 미팅', cap: '오늘 PM 일정 협의 완료! 장비는 9시부터 12시까지 ✔',
     svg: () => vb.room('#f0fdf4', '#dcfce7') + `<rect x="470" y="60" width="110" height="90" rx="12" fill="#fff" stroke="${VC.line}" stroke-width="2"/><rect x="470" y="60" width="110" height="24" rx="12" fill="#86efac"/>` +
       Array.from({ length: 6 }, (_, i) => `<circle cx="${490 + (i % 3) * 35}" cy="${102 + Math.floor(i / 3) * 26}" r="7" fill="${i === 1 ? '#4ade80' : '#e2e8f0'}"/>`).join('') +
-      chibi({ x: 210, y: 290, pose: 'idle' }) + chibi({ x: 420, y: 290, pose: 'wave', flip: true, boot: '#34d399', delay: .3 }) +
+      chibi({ x: 210, y: 290, pose: 'idle' }) + chibi({ x: 420, y: 290, pose: 'wave', flip: true, boot: '#34d399', delay: .3, tag: 'EE' }) +
       `<rect x="250" y="235" width="140" height="18" rx="9" fill="#cbd5e1"/><rect x="300" y="253" width="40" height="40" fill="#cbd5e1"/>` +
       vb.bubble(330, 110, 200, '9시부터 될까요?', 'v-pop', .2, 'right') + vb.bubble(90, 60, 220, '네! 3시간이면 돼요', 'v-pop', 1.4) },
   { time: '09:00', title: '예방 정비 (PM)', cap: '챔버 열고 포커스 링 교체! 반짝반짝 새것처럼 ✨',
@@ -104,42 +105,3 @@ const VLOG = [
       Array.from({ length: 6 }, (_, i) => `<rect x="${86 + (i % 3) * 60}" y="${176 + Math.floor(i / 3) * 50}" width="36" height="28" rx="6" fill="#fff" opacity=".8"/>`).join('') +
       `<rect y="290" width="640" height="70" fill="#a5b4fc"/>` + `<g class="v-walk">${chibi({ x: 320, y: 300, suit: false, shirt: '#f9a8d4', pose: 'wave' })}</g>` + vb.heart(560, 60, .2) + vb.spark(110, 80, .6, '#fff') }
 ];
-
-function renderVlog(box) {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const SCENE_MS = 5500;
-  let i = 0, t = 0, playing = !reduce, timer = null;
-  const stage = el('div', { class: 'vlog-stage' });
-  const timeChip = el('span', { class: 'vlog-time' });
-  const caption = el('p', { class: 'vlog-cap', 'aria-live': 'polite' });
-  const bar = el('div', { class: 'vlog-bar' }, el('span', {}));
-  const playBtn = el('button', { class: 'btn small', 'aria-label': '재생 또는 일시정지' });
-  const chips = el('div', { class: 'vlog-chips', role: 'group', 'aria-label': '장면 선택' });
-  box.append(el('div', { class: 'vlog' },
-    el('div', { class: 'vlog-screen' }, stage,
-      el('div', { class: 'vlog-top' }, el('span', { class: 'vlog-rec' }, el('i', {}), 'REC'), el('b', {}, 'CS엔지니어의 하루 🎬'), timeChip),
-      caption, bar),
-    el('div', { class: 'vlog-controls' },
-      el('button', { class: 'btn small', 'aria-label': '이전 장면', onclick: () => go(i - 1) }, '◀'),
-      playBtn,
-      el('button', { class: 'btn small', 'aria-label': '다음 장면', onclick: () => go(i + 1) }, '▶'),
-      chips)));
-  VLOG.forEach((s, k) => chips.append(el('button', { class: 'chip', onclick: () => go(k) }, s.time)));
-
-  function show() {
-    const s = VLOG[i];
-    stage.innerHTML = `<svg viewBox="0 0 640 360" role="img" aria-label="${s.time} ${s.title} 장면">${s.svg()}</svg>`;
-    timeChip.textContent = s.time;
-    caption.textContent = `${s.title} · ${s.cap}`;
-    [...chips.children].forEach((c, k) => { c.classList.toggle('active', k === i); c.setAttribute('aria-pressed', String(k === i)); });
-  }
-  function go(k) { i = (k + VLOG.length) % VLOG.length; t = 0; show(); }
-  function setPlay(p) { playing = p; playBtn.textContent = p ? '❚❚ 일시정지' : '▶ 재생'; }
-  playBtn.onclick = () => setPlay(!playing);
-  setPlay(playing); show();
-  timer = setInterval(() => {
-    if (!stage.isConnected) return clearInterval(timer);
-    if (playing) { t += 100; if (t >= SCENE_MS) go(i + 1); }
-    bar.firstChild.style.width = `${((i + t / SCENE_MS) / VLOG.length) * 100}%`;
-  }, 100);
-}
