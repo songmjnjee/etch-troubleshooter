@@ -287,6 +287,43 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 .cons .st { font-size: 12px; }
 .cons .st.ok { color: var(--low); } .cons .st.warn { color: var(--medium); } .cons .st.danger { color: var(--high); }
 
+/* ---------- 공정 체험실 ---------- */
+.nav-new { font-size: 10px; font-weight: 800; color: #0b0618; background: var(--pink); padding: 1px 6px; border-radius: 99px; margin-left: 5px; vertical-align: 2px; letter-spacing: .04em; }
+.lab-banner { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center; padding: 40px; border-radius: 26px; text-decoration: none; overflow: hidden;
+  background: radial-gradient(ellipse at 90% 20%, rgba(34,211,238,.25), transparent 60%), radial-gradient(ellipse at 5% 95%, rgba(244,114,182,.22), transparent 60%), var(--panel);
+  box-shadow: inset 0 0 0 1px rgba(168,85,247,.45), 0 30px 90px -40px rgba(124,58,237,.8); transition: transform .2s, box-shadow .2s; }
+.lab-banner:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px rgba(34,211,238,.6), 0 36px 100px -36px rgba(34,211,238,.6); }
+.lab-banner h2 { font-size: clamp(26px, 3.4vw, 40px); margin: 6px 0 12px; letter-spacing: -.02em; line-height: 1.25; }
+.lab-banner p { color: var(--muted); margin: 0 0 22px; }
+.wafer-mini { width: 100%; max-width: 250px; justify-self: center; filter: drop-shadow(0 0 30px rgba(168,85,247,.5)); animation: spin 40s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.lab-steps { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.lab-steps span { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--dim); background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+.lab-steps span.cur { color: #0b0618; background: var(--grad); box-shadow: 0 0 20px rgba(34,211,238,.4); }
+.lab-steps span.ok { color: var(--low); box-shadow: inset 0 0 0 1px rgba(74,222,128,.45); }
+.lab { display: grid; grid-template-columns: 1.55fr 1fr; gap: 22px; align-items: start; padding-bottom: 60px; }
+.stage { padding: 14px; border-radius: 22px; background: var(--bg-2); box-shadow: inset 0 0 0 1px rgba(168,85,247,.35), 0 30px 80px -40px rgba(124,58,237,.6); position: sticky; top: 84px; }
+.stage canvas { width: 100%; aspect-ratio: 120 / 70; border-radius: 14px; touch-action: none; cursor: crosshair; display: block; user-select: none; -webkit-user-select: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.mission { font-size: 16px; margin: 0 0 16px; }
+.lab-controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; align-items: flex-start; }
+.lab-controls .btn { width: 100%; justify-content: center; }
+.lab-controls .row-actions .btn { width: auto; }
+.lab-stats { list-style: none; margin: 0 0 4px; padding: 0; }
+.lab-stats li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px dashed var(--line); font-size: 15px; }
+.lab-stats b { font-family: var(--mono); font-size: 14px; text-align: right; }
+.gauge { position: relative; width: 100%; height: 18px; border-radius: 99px; background: var(--panel-2); overflow: hidden; }
+.gauge .zone { position: absolute; top: 0; bottom: 0; background: rgba(74,222,128,.28); box-shadow: inset 0 0 0 2px var(--low); }
+.gauge .fill { position: absolute; left: 0; top: 4px; bottom: 4px; border-radius: 99px; background: linear-gradient(90deg, #fbbf24, #f87171); width: 0; }
+.lamp { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; color: var(--dim); }
+.lamp::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--panel-2); box-shadow: inset 0 0 0 2px var(--line); }
+.lamp.on { color: var(--low); }
+.lamp.on::before { background: var(--low); box-shadow: 0 0 14px var(--low); }
+.hold { user-select: none; -webkit-user-select: none; touch-action: none; min-height: 56px !important; font-size: 17px !important; }
+.hold.active { box-shadow: 0 0 0 4px rgba(251,191,36,.5), 0 0 30px rgba(248,113,113,.6); }
+.result-grade { font-family: var(--display); font-size: 64px; font-weight: 700; line-height: 1; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
 /* ---------- 토스트 · 푸터 ---------- */
 .toast { position: fixed; right: 20px; bottom: 20px; z-index: 60; background: var(--panel-2); color: var(--text); padding: 12px 18px; border-radius: 12px;
   box-shadow: inset 0 0 0 1px var(--low), 0 10px 30px rgba(0,0,0,.5); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s, transform .2s; }
@@ -300,7 +337,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
   .etch-visual { max-width: 520px; }
   .feature-grid { grid-template-columns: repeat(2, 1fr); }
   .persona-grid { grid-template-columns: 1fr; }
-  .anatomy, .learn, .diag, .two { grid-template-columns: 1fr; }
+  .anatomy, .learn, .diag, .two, .lab { grid-template-columns: 1fr; }
+  .stage { position: static; }
+  .lab-banner { grid-template-columns: 1fr; padding: 28px; }
+  .wafer-mini { max-width: 170px; }
   .topic-list { position: static; }
   .flow { grid-template-columns: repeat(4, 1fr); row-gap: 24px; }
   .flow::before { display: none; }

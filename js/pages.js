@@ -64,7 +64,7 @@ function renderHome(root) {
 
   const personas = [
     { icon: 'compass', who: '고등학생 · 진로 탐색', title: '반도체가 뭔지 궁금해요', desc: '어려운 수식 없이, 비유와 그림으로 반도체가 만들어지는 과정을 따라가요.',
-      steps: ['반도체 8대 공정 한눈에 보기', '식각이 뭐예요? (쉬운 설명)', '장비 속 들여다보기'], href: '#/process', go: '공정 여행 시작' },
+      steps: ['반도체 8대 공정 한눈에 보기', '공정 체험실에서 직접 깎아 보기', '식각이 뭐예요? (쉬운 설명)'], href: '#/process', go: '공정 여행 시작' },
     { icon: 'cap', who: '반도체학과 대학생', title: '수업 내용을 정리하고 싶어요', desc: '쉬운 설명과 심화 설명을 오가며 핵심 개념을 정리하고, 면접 포인트까지 챙겨요.',
       steps: ['공정별 심화 설명', '식각 핵심 개념 7가지 + 면접 포인트', '장비 부품과 고장 원리'], href: '#/etch', go: '식각 배우기' },
     { icon: 'wrench', who: '장비회사 신입사원', title: '현장 업무가 낯설어요', desc: '장비 구조를 익히고, 알람 대응부터 예방정비까지 CS엔지니어의 업무를 연습해요.',
@@ -76,6 +76,22 @@ function renderHome(root) {
     el('div', { class: 'persona-grid' }, personas.map(p => el('a', { class: 'persona', href: p.href },
       icon(p.icon), el('span', { class: 'who' }, p.who), el('h3', {}, p.title), el('p', {}, p.desc),
       el('ol', {}, p.steps.map(s => el('li', {}, s))), el('span', { class: 'go' }, p.go + ' →'))))));
+
+  const waferDies = [];
+  for (let y = 0; y < 10; y++) for (let x = 0; x < 10; x++) {
+    const cx = 10 + x * 20 + 10, cy = 10 + y * 20 + 10;
+    if ((cx - 110) ** 2 + (cy - 110) ** 2 > 88 ** 2) continue;
+    const k = (x * 7 + y * 13) % 17;
+    waferDies.push(`<rect x="${cx - 8}" y="${cy - 8}" width="16" height="16" rx="2" fill="${k === 3 ? '#f87171' : k % 4 === 0 ? '#4ade80' : 'rgba(28,24,56,.75)'}"/>`);
+  }
+  const banner = el('section', { class: 'section', style: 'padding-top:0' }, el('div', { class: 'container' },
+    el('a', { class: 'lab-banner', href: '#/lab' },
+      el('div', {},
+        el('p', { class: 'kicker', style: 'margin:0;color:var(--pink)' }, 'Hands-on · NEW'),
+        el('h2', {}, '손끝으로 웨이퍼를 깎아 보세요'),
+        el('p', {}, '연마부터 패키징까지 8단계 미니 체험. 쓱쓱 문지르면 산화막이 깎이고, 이온이 들어가고, 마지막엔 나만의 칩이 완성돼요. 식각을 잘할수록 수율이 올라가요!'),
+        el('span', { class: 'btn-neon' }, '공정 체험실 입장 →')),
+      el('div', { class: 'wafer-mini', 'aria-hidden': 'true', html: `<svg viewBox="0 0 220 220"><defs><radialGradient id="wmg" cx="35%" cy="30%"><stop offset="0" stop-color="#e9e5ff"/><stop offset=".5" stop-color="#8b80c9"/><stop offset=".8" stop-color="#5b9fc9"/><stop offset="1" stop-color="#3b3470"/></radialGradient></defs><circle cx="110" cy="110" r="100" fill="url(#wmg)"/>${waferDies.join('')}</svg>` }))));
 
   const features = [
     ['01', '공정 한눈에', '웨이퍼부터 패키징까지 8단계를 클릭하며 따라가요.', '#/process'],
@@ -91,7 +107,7 @@ function renderHome(root) {
     el('div', { class: 'feature-grid', style: 'margin-top:16px' }, soon.map(([n, t, d]) => el('div', { class: 'feature soon', 'aria-disabled': 'true' },
       el('span', { class: 'num' }, n), el('h3', {}, t), el('p', {}, d))))));
 
-  root.append(hero, who, what);
+  root.append(hero, who, banner, what);
 }
 
 /* ================= 공정 한눈에 ================= */
@@ -123,7 +139,8 @@ function renderProcess(root) {
       el('div', { class: 'row-actions' },
         el('button', { class: 'btn', disabled: procIdx === 0 ? '' : null, onclick: () => { procIdx--; draw(); } }, '← 이전 공정'),
         el('button', { class: 'btn', disabled: procIdx === LEARN.process.length - 1 ? '' : null, onclick: () => { procIdx++; draw(); } }, '다음 공정 →'),
-        p.star ? el('a', { class: 'btn primary', href: '#/etch' }, '식각 자세히 배우기 →') : null)));
+        p.star ? el('a', { class: 'btn primary', href: '#/etch' }, '식각 자세히 배우기 →') : null,
+        el('a', { class: 'btn', href: '#/lab' }, '🎮 공정 직접 해 보기'))));
   }
   draw();
 }
@@ -297,6 +314,7 @@ const PAGES = {
   process: [renderProcess, '공정 한눈에 · 칩을 새기다'],
   etch: [renderEtch, '식각 배우기 · 칩을 새기다'],
   equipment: [renderEquipment, '장비 해부도 · 칩을 새기다'],
+  lab: [renderLab, '공정 체험실 · 칩을 새기다'],
   tools: [renderTools, '현장 도구 · 칩을 새기다']
 };
 let firstRoute = true;
