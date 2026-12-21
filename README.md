@@ -28,7 +28,8 @@
 
 ## 실행
 
-`index.html`을 브라우저에서 열면 됩니다.
+- 배포 주소: https://songmjnjee.github.io/etch-troubleshooter/
+- 또는 `index.html`을 브라우저에서 직접 열어도 됩니다.
 
 ## 데이터 수정
 
