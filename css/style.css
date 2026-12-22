@@ -1157,3 +1157,122 @@ body {
 .art { background: radial-gradient(circle at 50% 35%, #2a2456, #12102a 80%); box-shadow: inset 0 0 0 1px #2d2752, 0 4px 14px rgba(34,65,99,.12); }
 .art svg { opacity: 1; }
 .tabs a.active { color: #fff; }
+
+/* ---------- 가독성 보완 (Claude) ---------- */
+:root { --muted: #44566b; --dim: #56677b; --cyan: #0f7891; }
+body { overflow-wrap: break-word; line-height: 1.75; text-rendering: optimizeLegibility; }
+/* 그라데이션 글자 → 단색 (계단 현상·흐림 방지) */
+.logo b, .hero h1, .page-head h1 em, .stat b, .kpi .v, .result-grade {
+  background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important;
+  color: var(--violet) !important; -webkit-text-fill-color: currentColor; animation: none;
+}
+.logo b, .hero h1 { color: #1d3b8f !important; }
+/* 설명 글은 진하게, 크게 */
+.page-head .lead, .hero .tagline { color: #3d5066; }
+.page-head .lead { font-size: 18px; line-height: 1.75; }
+.section-head p, .persona p, .feature p, .tl-card p, .rule p, .word-card p, .co-d, .job-card dd, .pd-list, .pd-why p, .vlog-info-grid ul { color: #3d5066; }
+/* 14px 아래 글자 없애기 */
+.kicker, .section-head .kicker, .page-head .kicker, .card .en, .detail-top .en, .tl-time, .tl-card .tag, .rule .num, .word-top .tag,
+.chip, .know, .note, .field label, .legend, .ctl-label, .lab-steps span, .info-list .k, .figure figcaption, .item .id, .item .sys,
+.rec .tag, .kpi .l, .eq .sub, .part-list button, .note-small, .btn.small, .vlog-chips .chip, .vlog-pick small, .co-card small, .photo .credit,
+.logo span, .etch-visual figcaption, .quiz-opt .key { font-size: 14px !important; }
+.page-head .kicker { color: #1f6a8a; }
+.tl-time { color: #2a5f9e; }
+.tl-card .tag, .rule .num { color: #a8416a; }
+.word-top .tag { color: #13708a; }
+.quiz-opt:disabled { opacity: 1; }
+.check.done { opacity: .75; }
+.btn[disabled] { opacity: .55; }
+@media (max-width: 640px) {
+  .page-head .lead { font-size: 16px; }
+  .tl-time { font-size: 14px !important; }
+}
+:root { --violet: #3f5bd6; }
+.eyebrow, .section-head .kicker, .stat span, .hero .en, .btn-neon, .btn-ghost, .step .lbl, .lab-steps span, .badge, .alarm-links a,
+.topic .ck, .blk h3, .en, .card .en, small, .vlog-rec, .vlog-cap, .mainnav a, .site-footer, .ctl-label kbd { font-size: 14px !important; }
+.btn-neon, .btn-ghost { font-size: 15px !important; }
+.eyebrow, .section-head .kicker { color: #2a6390; }
+.stat span, .site-footer { color: #4d6075; }
+.site-footer b { color: #33475c; }
+.en, .card .en, .detail-top .en { color: #56677b !important; }
+.step .lbl, .topic, .know, .ctl-label, .legend, .lamp, .lab-steps span { color: #44566b; }
+.step.active .lbl { color: #172b43; }
+.topic.active, .topic:hover { color: #172b43; }
+.lab-steps span.cur { color: #fff; }
+.lab-steps span.ok { color: #1d6e4f; }
+.chip.active { background: #0f7891; border-color: #0f7891; color: #fff; }
+.alarm-links a { background: #fdecec; color: #a32020; box-shadow: inset 0 0 0 1px #f3b9b9; }
+.badge.High { background: #fde2e2; color: #a61b1b; }
+.badge.Medium { background: #fdf0cf; color: #7a4a00; }
+.badge.Low { background: #dcf3e8; color: #17603f; }
+.job-ava, .vlog-info-grid h3, .job-card dt { color: #3f5bd6; }
+.vlog-cap { font-size: clamp(14px, 1.8vw, 17px) !important; }
+@media (max-width: 640px) {
+  .eyebrow, .stat span, .hero .en, .etch-visual figcaption, .logo span { font-size: 13px !important; }
+  .mainnav a { font-size: 14px !important; }
+  .step .lbl { font-size: 13px !important; }
+}
+.persona .who { font-size: 14px !important; color: #1f6a8a; }
+.feature .num { color: #3f5bd6; }
+.seg button { color: #44566b; }
+.analogy { color: #136f86; }
+.proc-fig figcaption, .topic-fig figcaption, .figure figcaption { color: #4d6075; }
+.tip b { color: #8f4f12; }
+.cons .st { font-size: 14px !important; font-weight: 700; }
+.cons .st.ok { color: #1d6e4f; } .cons .st.warn { color: #7a4a00; } .cons .st.danger { color: #a61b1b; }
+.part-list button[aria-pressed="true"] { color: #fff; background: #0f7891; }
+
+/* ---------- 공정 체험 예시 애니메이션 ---------- */
+.lab-demo { margin: 0 0 14px; border-radius: 16px; background: #f1f6fd; border: 1px solid #dbe6f3; overflow: hidden; }
+.lab-demo-svg svg { display: block; width: 100%; max-height: 170px; font-family: 'Noto Sans KR', sans-serif; }
+.lab-demo.off .lab-demo-svg { display: none; }
+.lab-demo figcaption { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px 6px 14px; background: #e7effa; font-size: 14px; font-weight: 700; color: #2c4460; }
+.lab-demo-toggle { border: 0; background: #fff; color: #2c4460; font: inherit; font-size: 14px; font-weight: 700; min-height: 36px; padding: 0 12px; border-radius: 999px; cursor: pointer; box-shadow: inset 0 0 0 1px #cfdced; }
+.lab-demo-toggle:hover { background: #f5f9ff; }
+.lab-demo [class^="ld-"], .lab-demo [class*=" ld-"] { animation-duration: 4s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+.ld-tap { opacity: 0; animation-name: ldtap; animation-duration: 1s !important; }
+.ld-rub { animation-name: ldrub; }
+.ld-rub-small { animation-name: ldrubs; }
+.ld-rub-wide { animation-name: ldrubw; }
+.ld-press { animation-name: ldpress; }
+.ld-draw { animation-name: lddraw; animation-timing-function: linear !important; }
+.ld-sweep { animation-name: ldsweep; animation-timing-function: linear !important; }
+.ld-carry { animation-name: ldcarry; }
+.ld-mask { animation-name: ldmask; }
+.ld-bumps { animation-name: ldbumps; }
+.ld-shine { opacity: 0; animation-name: ldshow; }
+.ld-fill { transform-box: fill-box; transform-origin: left center; animation-name: ldfill; }
+.ld-coat { transform-box: fill-box; transform-origin: left center; animation-name: ldcoat; }
+.ld-beam { opacity: 0; animation-name: ldbeam; }
+.ld-expo { opacity: 0; animation-name: ldexpo; }
+.ld-etch { transform-box: fill-box; transform-origin: center bottom; animation-name: ldetch; }
+.ld-lamp { animation-name: ldlamp; }
+.ld-strip { animation-name: ldstrip; }
+.ld-dots { opacity: 0; animation-name: lddots; }
+.ld-wire { stroke-dasharray: 260; stroke-dashoffset: 260; animation-name: ldwire; animation-timing-function: linear !important; }
+.ld-die { animation-name: lddie; animation-timing-function: steps(1, end) !important; }
+.ld-die.bad { animation-name: lddiebad; }
+.ld-ok { opacity: 0; transform-box: fill-box; transform-origin: center; animation-name: ldok; }
+@keyframes ldtap { 0% { opacity: .8; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes ldrub { 0%, 100% { transform: translateX(0); } 25%, 75% { transform: translateX(180px); } 50% { transform: translateX(0); } }
+@keyframes ldrubs { 0% { transform: translateX(0); } 10%, 30%, 50% { transform: translateX(30px); } 20%, 40%, 60% { transform: translateX(0); } 70%, 100% { transform: translate(15px, -20px); } }
+@keyframes ldrubw { 0%, 25% { transform: translateX(0); opacity: 0; } 30% { opacity: 1; } 45%, 75% { transform: translateX(200px); } 60%, 90% { transform: translateX(0); } 100% { opacity: 1; } }
+@keyframes ldpress { 0% { transform: translateY(-18px); } 12%, 68% { transform: translateY(0) scale(.94); } 80%, 100% { transform: translateY(-18px); } }
+@keyframes lddraw { 0%, 15% { transform: translate(0, 0); } 30% { transform: translate(50px, -22px); } 45% { transform: translate(100px, -30px); } 60% { transform: translate(150px, -22px); } 75%, 100% { transform: translate(200px, 0); } }
+@keyframes ldsweep { 0% { transform: translate(0, 0); } 20% { transform: translate(60px, 0); } 25% { transform: translate(60px, 20px); } 45% { transform: translate(0, 20px); } 50% { transform: translate(0, 40px); } 70% { transform: translate(60px, 40px); } 75% { transform: translate(60px, 60px); } 95%, 100% { transform: translate(0, 60px); } }
+@keyframes ldcarry { 0%, 15% { transform: translate(0, 0); } 30% { transform: translate(60px, -24px); } 60%, 100% { transform: translate(164px, 0); } }
+@keyframes ldmask { 0%, 22% { transform: translateX(-46px); } 50%, 100% { transform: translateX(0); } }
+@keyframes ldbumps { 0%, 10% { opacity: 1; } 80%, 95% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes ldshow { 0%, 78% { opacity: 0; } 85%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ldfill { 0%, 12% { transform: scaleX(0); } 68%, 95% { transform: scaleX(.68); } 100% { transform: scaleX(0); } }
+@keyframes ldcoat { 0% { transform: scaleX(0); } 18%, 100% { transform: scaleX(1); } }
+@keyframes ldbeam { 0%, 55% { opacity: 0; } 60%, 72% { opacity: 1; } 78%, 100% { opacity: 0; } }
+@keyframes ldexpo { 0%, 70% { opacity: 0; } 78%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ldetch { 0%, 8% { transform: scaleY(1); } 62%, 95% { transform: scaleY(0); } 100% { transform: scaleY(1); } }
+@keyframes ldlamp { 0%, 60% { fill: #e2e8f0; } 64%, 95% { fill: #22c55e; } 100% { fill: #e2e8f0; } }
+@keyframes ldstrip { 0%, 8% { opacity: 1; } 22%, 95% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes lddots { 0%, 40% { opacity: 0; } 80%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ldwire { 0%, 15% { stroke-dashoffset: 260; } 75%, 95% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 260; } }
+@keyframes lddie { 0% { fill: #cbd5e1; } 30%, 95% { fill: #4ade80; } 100% { fill: #cbd5e1; } }
+@keyframes lddiebad { 0% { fill: #cbd5e1; } 30%, 95% { fill: #f87171; } 100% { fill: #cbd5e1; } }
+@keyframes ldok { 0%, 70% { opacity: 0; transform: scale(.3); } 78%, 95% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }

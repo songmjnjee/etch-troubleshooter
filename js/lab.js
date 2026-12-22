@@ -575,6 +575,7 @@ function renderPanel() {
   box.append(
     el('div', { class: 'en' }, `Step ${lab.step + 1} / ${LAB_STEPS.length}`),
     el('h2', { style: 'margin:2px 0 10px;font-size:28px' }, st.name),
+    ...(done ? [] : [labDemo(st.id)]),
     el('p', { class: 'mission' }, done ? '✓ 완료했어요! 아래 "다음 공정"으로 넘어가세요.' : st.mission));
   const controls = el('div', { class: 'lab-controls' });
   if (im.brush && !done) controls.append(brushControl(im));

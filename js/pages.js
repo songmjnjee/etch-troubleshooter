@@ -325,7 +325,7 @@ function renderEquipment(root) {
         el('li', {}, el('span', { class: 'k' }, '💡 쉬운 비유'), p.analogy),
         el('li', {}, el('span', { class: 'k' }, '🔬 자세히'), p.detail),
         el('li', {}, el('span', { class: 'k' }, '⚠️ 고장 나면 이런 증상'), p.symptoms.join(' · '))),
-      el('h3', { style: 'font-size:13px;letter-spacing:.1em;color:var(--dim);margin:0 0 8px' }, '관련 알람 (현장 도구로 이동)'),
+      el('h3', { style: 'font-size:15px;color:var(--dim);margin:0 0 8px' }, '관련 알람 (현장 도구로 이동)'),
       el('div', { class: 'alarm-links' }, p.alarms.map(aid => el('a', { href: '#/tools/diag/' + aid }, `${aid} · ${alarmById(aid)?.name || ''}`))),
       PART_PHOTO[p.id] ? photoFigure(PHOTOS[PART_PHOTO[p.id]], 'part-photo') : null);
   }
